@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU Style Check: check English against the Commission’s English Style Guide</title>
+<meta name="description" content="Check dates, numbers, currencies, spelling, quotation marks and EU names against the European Commission’s English Style Guide. Runs in your browser: your text never leaves your computer.">
+<style>
+  :root { --ink:#1b1f24; --muted:#5b6470; --line:#d9dde3; --err:#b3261e; --warn:#8a5a00; --info:#2f5d8a; --bg:#f7f8fa; --accent:#003399; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; }
+  header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 28px; }
+  h1 { font-size: 1.6rem; margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 18px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin: 10px 0; }
+  textarea { width:100%; min-height: 180px; font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding:12px; border:1px solid var(--line); border-radius:8px; }
+  button, select, label.file { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background: var(--accent); color:#fff; border-color: var(--accent); }
+  label.file input { display:none; }
+  .drop { border:2px dashed var(--line); border-radius:10px; padding:18px; text-align:center; color:var(--muted); margin: 14px 0; }
+  .drop.over { border-color: var(--accent); background: #f0f4ff; }
+  #summary { font-weight: 600; margin: 16px 0 6px; }
+  #preview { white-space: pre-wrap; background: var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px; max-height: 320px; overflow:auto; }
+  mark { background: #ffe9a8; border-bottom: 2px solid var(--warn); padding:0 1px; }
+  mark.error { background:#ffd9d6; border-color: var(--err); }
+  mark.info { background:#e3eefa; border-color: var(--info); }
+  ol#findings { padding-left: 1.4em; }
+  ol#findings li { margin: 8px 0; }
+  .sev { font-size:.75rem; font-weight:700; text-transform:uppercase; padding:1px 6px; border-radius:4px; color:#fff; margin-right:6px; }
+  .sev.error { background: var(--err); } .sev.warning { background: var(--warn); } .sev.info { background: var(--info); }
+  .pt { color: var(--muted); font-size: .85rem; }
+  code { background: var(--bg); padding: 0 4px; border-radius: 4px; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  footer { margin: 40px auto 30px; color: var(--muted); font-size: .85rem; border-top:1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>EU Style Check</h1>
+  <p class="lede">Checks English text against the European Commission’s <em>English Style Guide</em>: dates, times, numbers, currencies, -ise spelling, quotation marks, abbreviations, Member State lists, country and organisation names. Each finding cites the guide’s point. <strong>Runs in your browser: your text never leaves your computer.</strong></p>
+</header>
+<main>
+  <div class="row">
+    <label for="mode">Document type</label>
+    <select id="mode">
+      <option value="standard">Commission document, report, study</option>
+      <option value="legal">Legal act / Official Journal</option>
+      <option value="web">Web page, press release, graphics</option>
+    </select>
+    <label><input type="checkbox" id="showInfo" checked> show tips</label>
+  </div>
+  <textarea id="input" spellcheck="false" placeholder="Paste your English text here…">On June 6th, 2016 the member states agreed to organize a meeting at 9:30 in Brussels.
+The budget of 15,000 EUR (2,5 million euros) was approved between 2015-2020, i.e., by the Commission.
+Germany, France, Belgium and Italy asked the World Health Organisation for "advice".</textarea>
+  <div class="row">
+    <button class="primary" id="run">Check text</button>
+    <button id="copyFixed">Copy text with fixes applied</button>
+  </div>
+  <div class="drop" id="drop">
+    <strong>Word document?</strong> Drop a <code>.docx</code> here or
+    <label class="file">choose a file<input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+    <div class="muted">You get the same document back with a Word comment on each finding. Nothing is uploaded.</div>
+  </div>
+  <div id="summary" aria-live="polite"></div>
+  <div id="preview" hidden></div>
+  <ol id="findings"></ol>
+</main>
+<footer>
+  Rules based on the <em>English Style Guide: a handbook for authors and translators in the European Commission</em> (DG Translation, 8th edition, last updated 12 August 2026) and its Country Compendium, © European Union, reused with acknowledgement. Not affiliated with or endorsed by the European Commission. Suggestions are style hints: the author decides.
+  · <a href="https://commission.europa.eu/resources/translation-and-drafting-resources/guidelines-translation/guidelines-translating-english_en">The guide</a>
+</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
