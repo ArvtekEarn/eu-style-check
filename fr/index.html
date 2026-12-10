@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU Style Check en français: vérifier un texte selon le Code de rédaction interinstitutionnel</title>
+<meta name="description" content="Vérifiez dates, nombres, montants en euros, espaces, guillemets, majuscules, sigles et ordre protocolaire des États membres selon le Code de rédaction interinstitutionnel de l’UE. Tout se passe dans votre navigateur.">
+<link rel="canonical" href="https://arvtekearn.github.io/eu-style-check/fr/">
+<link rel="alternate" hreflang="en" href="https://arvtekearn.github.io/eu-style-check/">
+<link rel="alternate" hreflang="fr" href="https://arvtekearn.github.io/eu-style-check/fr/">
+<meta property="og:type" content="website"><meta property="og:title" content="EU Style Check (français)"><meta property="og:url" content="https://arvtekearn.github.io/eu-style-check/fr/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EU Style Check (français)","url":"https://arvtekearn.github.io/eu-style-check/fr/","inLanguage":"fr","applicationCategory":"BusinessApplication","operatingSystem":"Any (browser)","description":"Vérifie les textes français et les documents Word selon le Code de rédaction interinstitutionnel de l’Union européenne.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<style>
+  :root { --ink:#1b1f24; --muted:#5b6470; --line:#d9dde3; --err:#b3261e; --warn:#8a5a00; --info:#2f5d8a; --bg:#f7f8fa; --accent:#003399; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; }
+  header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 28px; }
+  h1 { font-size: 1.6rem; margin: 0 0 6px; }
+  .lede { color: var(--muted); margin: 0 0 18px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin: 10px 0; }
+  textarea { width:100%; min-height: 180px; font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding:12px; border:1px solid var(--line); border-radius:8px; }
+  button, select, label.file { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background: var(--accent); color:#fff; border-color: var(--accent); }
+  label.file input { display:none; }
+  .drop { border:2px dashed var(--line); border-radius:10px; padding:18px; text-align:center; color:var(--muted); margin: 14px 0; }
+  .drop.over { border-color: var(--accent); background: #f0f4ff; }
+  #summary { font-weight: 600; margin: 16px 0 6px; }
+  #preview { white-space: pre-wrap; background: var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px; max-height: 320px; overflow:auto; }
+  mark { background: #ffe9a8; border-bottom: 2px solid var(--warn); padding:0 1px; }
+  mark.error { background:#ffd9d6; border-color: var(--err); }
+  mark.info { background:#e3eefa; border-color: var(--info); }
+  ol#findings { padding-left: 1.4em; }
+  ol#findings li { margin: 8px 0; }
+  .sev { font-size:.75rem; font-weight:700; text-transform:uppercase; padding:1px 6px; border-radius:4px; color:#fff; margin-right:6px; }
+  .sev.error { background: var(--err); } .sev.warning { background: var(--warn); } .sev.info { background: var(--info); }
+  .pt { color: var(--muted); font-size: .85rem; }
+  code { background: var(--bg); padding: 0 4px; border-radius: 4px; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .pro { background: var(--bg); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin: 10px 0; font-size:.95rem; }
+  .pro input { font: inherit; padding: 6px 8px; border:1px solid var(--line); border-radius:6px; }
+  .limit { font-weight: 400; background:#fff6dc; border:1px solid #e9cf86; border-radius:6px; padding:6px 10px; margin-top:8px; }
+  nav.rules a { margin-right: 12px; white-space: nowrap; }
+  footer { margin: 40px auto 30px; color: var(--muted); font-size: .85rem; border-top:1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>EU Style Check <span style="font-weight:400">· français</span></h1>
+  <p class="lede">Vérifie un texte français selon le <em>Code de rédaction interinstitutionnel</em> de l’Office des publications de l’UE: espaces et ponctuation (pas d’espace avant ; : ! ? dans les textes des institutions), guillemets «», nombres et dates, montants en euros, ordre protocolaire des États membres, majuscules, sigles, anglicismes. Chaque remarque renvoie au point du Code. <strong>Tout se passe dans votre navigateur: votre texte ne quitte pas votre ordinateur.</strong> <a href="../" hreflang="en">English version</a></p>
+</header>
+<main>
+  <div class="row">
+    <label for="mode">Type de document</label>
+    <select id="mode">
+      <option value="standard">Document, rapport, étude</option>
+      <option value="legal">Acte juridique / Journal officiel</option>
+      <option value="web">Page web, communiqué de presse, graphique</option>
+    </select>
+    <label><input type="checkbox" id="showInfo" checked> afficher les conseils</label>
+  </div>
+  <textarea id="input" spellcheck="false" placeholder="Collez votre texte français ici…">Le 1 janvier 2026, la commission européenne a versé EUR 1.500.000 aux Etats membres : soit 30% de plus.
+La réunion aura lieu à 18h30 avec la France, la Belgique et l’Allemagne, suite à l’accord sur base du "pacte vert".
+L’U.E. et l’UNESCO ont signé une joint venture; le budget est de 10 MEUR.</textarea>
+  <div class="row">
+    <button class="primary" id="run">Vérifier le texte</button>
+    <button id="copyFixed">Copier le texte corrigé</button>
+  </div>
+  <div class="drop" id="drop">
+    <strong>Document Word?</strong> Déposez un fichier <code>.docx</code> ici ou
+    <label class="file">choisissez un fichier<input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+    <div class="muted">Vous récupérez le même document avec un commentaire Word sur chaque remarque. Rien n’est envoyé sur un serveur.</div>
+  </div>
+  <div id="pro" class="pro"></div>
+  <div id="summary" aria-live="polite"></div>
+  <div id="preview" hidden></div>
+  <ol id="findings"></ol>
+</main>
+<footer>
+  <nav class="rules"><strong>Règles:</strong> <a href="regles/espaces-ponctuation/">Espaces et ponctuation</a> <a href="regles/nombres-dates/">Nombres, dates et heures</a> <a href="regles/euro-montants/">Montants en euros</a> <a href="regles/ordre-protocolaire-etats-membres/">Ordre protocolaire des États membres</a> <a href="regles/majuscules-sigles/">Majuscules et sigles</a> <a href="regles/anglicismes-tournures/">Anglicismes et tournures à éviter</a> <a href="regles/">Toutes les règles</a></nav><br>
+  Règles fondées sur le <em>Code de rédaction interinstitutionnel</em> (Office des publications de l’Union européenne, version mise à jour le 4.12.2026), © Union européenne, reproduction autorisée moyennant mention de la source. Ni affilié à l’Union européenne ni approuvé par elle. Les suggestions sont des indications: l’auteur décide.
+  · <a href="https://style-guide.europa.eu/fr">Le Code de rédaction</a>
+</footer>
+<script type="module" src="../app.js"></script>
+</body>
+</html>
