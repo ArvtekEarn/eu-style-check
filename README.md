@@ -9,7 +9,8 @@ node cli.mjs annotate report.docx report-checked.docx # Word comment on each fin
 node cli.mjs check draft.txt --fix                     # apply the fixes
 node cli.mjs rules                                     # the rule table
 ```
-Web page: serve the folder and open `web/index.html`. Tests: `node --test tests/` and `python3 tests/e2e_web.py`.
+Web page: serve the folder and open `web/index.html`. Tests: `node --test tests/`, `python3 tests/e2e_web.py`, and after `node tools/build_site.mjs`, `python3 tests/e2e_site.py`.
+Static site for GitHub Pages: `node tools/build_site.mjs` (→ `dist/`), publish with `tools/deploy_pages.sh`. Free/Pro settings: `web/config.js`.
 After changing `lib/`, run `tools/build_skill.sh`.
 
 Rules adapted from the English Style Guide and Country Compendium, © European Union, reuse authorised with acknowledgement.

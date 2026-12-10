@@ -2,8 +2,9 @@
 import http.server, socketserver, threading, os, sys, zipfile, io, functools
 from playwright.sync_api import sync_playwright
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=root)
-H.log_message = lambda *a: None
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+H = functools.partial(Q, directory=root)
 srv = socketserver.TCPServer(('127.0.0.1', 0), H); port = srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 fails = []
@@ -28,7 +29,9 @@ with sync_playwright() as p:
     data = open(dl.value.path(), 'rb').read()
     z = zipfile.ZipFile(io.BytesIO(data))
     n = z.read('word/comments.xml').decode().count('<w:comment ')
-    ok(n >= 14, f'downloaded docx has {n} comments')
+    ok(n == 15, f'free version: downloaded docx has {n} comments (limit 15)')
+    ok('first 15 of' in pg.inner_text('#limitNote'), 'limit note: ' + pg.inner_text('#limitNote'))
+    ok('coming soon' in pg.inner_text('#pro'), 'Pro coming soon shown while unset')
     ok(dl.value.suggested_filename.endswith('(EU style comments).docx'), dl.value.suggested_filename)
     ok(not errors, f'no page errors {errors}')
     b.close()

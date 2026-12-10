@@ -75,3 +75,23 @@ test('paragraphs inside text boxes are skipped, outer paragraph not double-read'
 test('rejects files that are not Word documents', () => {
   assert.throws(() => readDocx(new Uint8Array([80, 75, 5, 6, ...new Array(18).fill(0)])), /Not a Word document/);
 });
+
+test('free limit: only the first N findings get comments, every finding is still reported', async () => {
+  const full = annotateDocx(sample, { mode: 'standard', date: '2026-12-10T00:00:00Z' });
+  const res = annotateDocx(sample, { mode: 'standard', date: '2026-12-10T00:00:00Z', maxComments: 5 });
+  assert.equal(res.findings.length, full.findings.length);
+  assert.equal(res.commented, 5);
+  assert.equal(res.skipped, full.findings.length - 5);
+  const files = unzipSync(res.bytes);
+  const xml = strFromU8(files['word/document.xml']);
+  assert.equal((strFromU8(files['word/comments.xml']).match(/<w:comment /g) || []).length, 5);
+  assert.equal((xml.match(/<w:commentReference /g) || []).length, 5);
+  assert.deepEqual(res.findings.map((f) => f.commented), full.findings.map((_, i) => i < 5));
+  assert.equal(docxText(res.bytes), docxText(sample), 'text unchanged');
+  const ids = [...strFromU8(files['word/comments.xml']).matchAll(/<w:comment w:id="(\d+)"/g)].map((m) => m[1]);
+  res.findings.slice(0, 5).forEach((f, k) => assert.equal(anchored(xml, ids[k]), f.text, f.rule));
+  const none = annotateDocx(sample, { mode: 'standard', maxComments: 0 });
+  assert.equal(none.commented, 0);
+  assert.equal(unzipSync(none.bytes)['word/comments.xml'], undefined);
+  assert.equal(full.skipped, 0);
+});
