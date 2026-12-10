@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { check } from '../lib/check.js';
 import { RULES } from '../lib/rules.js';
 import { FAMILIES } from '../tools/site/families.mjs';
+import { FAMILIES_FR } from '../tools/site/families_fr.mjs';
 import { build, examplesOf, BASE } from '../tools/build_site.mjs';
 
 test('every rule belongs to exactly one family page', () => {
@@ -28,7 +29,7 @@ for (const fam of FAMILIES) {
 test('build: pages, canonical URLs, sitemap, working imports', () => {
   const dir = mkdtempSync(join(tmpdir(), 'esc-site-'));
   const r = build(dir);
-  assert.equal(r.pages, FAMILIES.length + 2);
+  assert.equal(r.pages, FAMILIES.length + 2 + FAMILIES_FR.length + 2); // English pages + French pages (fr/, fr/regles/, one per family)
   const sm = readFileSync(join(dir, 'sitemap.xml'), 'utf8');
   assert.equal((sm.match(/<loc>/g) || []).length, r.pages);
   for (const f of FAMILIES) {

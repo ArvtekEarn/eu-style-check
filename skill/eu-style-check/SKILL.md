@@ -44,6 +44,17 @@ Add these only when you are confident, each with its ESG point:
 - **Lists (11):** consistent punctuation of list items; the lead-in must make sense with every item.
 - **Footnotes (13.1, 13.3):** reference before the punctuation; start with a capital and end with a full stop.
 
+## French texts: `--lang fr`
+
+For French written for the EU institutions, add `--lang fr` (same commands, same modes). It applies the *Code de
+rédaction interinstitutionnel* (Publications Office, French part, updated 4.12.2026): spacing (no space before ; : ! ?
+and none inside «» in EU texts, Code 6.4: the opposite of national French typography, so do not "correct" it back),
+numbers and dates (6.5, 10.4: 2,5; 14 540; 1er janvier; 18 h 30), euro amounts (7.3: 30 EUR after the figure, "10 millions
+d’EUR", never MEUR), protocol order of Member States (7.1.2), capitals (10.2), acronyms (10.6), Annex C usage
+(sur la base de, à la suite de, anglicisms). Rule table: `reference/rules_fr.md`. Findings cite "Code <point>" with a link.
+Then read for judgment as above, citing the Code (Annex C lists many usage points a regex cannot see: ceci/cela,
+disposer/stipuler, sans préjudice de/sous réserve de, aux fins de/au sens de). Answer the user in their language.
+
 ## 3. Rules for you
 
 - Never change the meaning, the facts, the figures or the legal effect. Style only.
